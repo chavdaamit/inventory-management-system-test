@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  background-color: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+table {
+  background-color: white;
+}
+
+button {
+  border-radius: 6px !important;
+}
