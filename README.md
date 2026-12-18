@@ -4,6 +4,8 @@ A full-stack MERN (MongoDB, Express.js, React.js, Node.js) Inventory and Order M
 
 ---
 
+Live Url:- inventory-management-exam.netlify.app
+
 ## Table of Contents
 
 - [Features](#features)
