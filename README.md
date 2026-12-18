@@ -1,85 +1,114 @@
 # Mini Inventory & Order Management System
 
-A full-stack MERN (MongoDB, Express.js, React.js, Node.js) Inventory and Order Management System featuring role-based access control (`Admin` and `Customer`), JWT authentication, atomic stock validation and deduction, shopping cart checkout, and order lifecycle management.
+A full-stack **MERN Inventory & Order Management System** built using MongoDB, Express.js, React.js, and Node.js.
+
+The application provides secure authentication, role-based access control, product and inventory management, shopping cart functionality, order placement, and complete order lifecycle management.
+
+## 🚀 Live Demo
+
+**Live Application:** https://inventory-management-exam.netlify.app/
+
+**GitHub Repository:** https://github.com/chavdaamit/Inventory-Management-System
 
 ---
 
-Live Url:- inventory-management-exam.netlify.app
+## ✨ Key Features
 
-## Table of Contents
+### 🔐 Authentication & Authorization
+- Customer registration and login.
+- JWT-based authentication with 1-day token expiry.
+- Password hashing using bcryptjs.
+- Role-based access control (Admin and Customer).
+- Protected frontend routes.
+- Automatic redirection based on user roles.
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Environment Configuration](#environment-configuration)
-- [Getting Started](#getting-started)
-- [Creating an Admin Account](#creating-an-admin-account)
-- [Frontend Routes](#frontend-routes)
-- [API Reference](#api-reference)
-- [Database Schemas](#database-schemas)
-- [Business Logic & Security](#business-logic--security)
+### 👨‍💼 Admin Dashboard
+- Dashboard with total products and available stock.
+- Add, edit, and delete products.
+- Manage product categories, prices, and stock quantities.
+- View all customer orders.
+- View customer information and order details.
+- Update order statuses:
+  - Pending
+  - Processing
+  - Completed
+  - Cancelled
+- Automatically restore inventory when an order is cancelled.
 
----
+### 🛒 Customer Dashboard
+- Browse available products.
+- Search products by name.
+- View product availability.
+- Add products to the shopping cart.
+- Increase or decrease product quantities.
+- Remove products and clear the cart.
+- View real-time cart totals.
+- Place orders with multiple products.
+- View personal order history and order status.
 
-## Features
-
-### Authentication & Role-Based Access
-- Customer registration (`POST /api/auth/register`) and user login (`POST /api/auth/login`) with JWT tokens (`1d` expiry).
-- Password hashing using `bcryptjs` (10 salt rounds).
-- Protected frontend routes (`ProtectedRoute`) that redirect unauthenticated users to `/login` and enforce role isolation between `/admin` and `/customer`.
-
-### Admin Dashboard (`/admin`)
-- **Inventory Summary:** Live cards displaying **Total Products** and **Total Available Stock**.
-- **Product Management:** Add new products (`name`, `category`, `price`, `stock`), edit existing product details, and delete products with confirmation.
-- **Order Management:** View all customer orders (customer info, ordered items, total amount, status badge) and update order status (`Pending`, `Processing`, `Completed`, `Cancelled`). Cancelling an order automatically restores product stock.
-
-### Customer Dashboard (`/customer`)
-- **Product Catalog & Search:** Browse available products with real-time case-insensitive **Search Products by Name** and stock indicators.
-- **Shopping Cart:** Add products with validated quantities, adjust item quantities (`+`/`-`) within available stock, remove items, clear cart, and view live cart total.
-- **Order Placement & History:** Place multi-item orders from the cart and view personal order history (`My Orders`) with item breakdown, total amount, status badges, and order date.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React 19, Vite 8, React Router v7, React-Bootstrap, Bootstrap 5, Axios |
-| **Backend** | Node.js (ESM), Express 5, `express-rate-limit`, `cors`, `dotenv` |
-| **Authentication** | JSON Web Tokens (`jsonwebtoken`), `bcryptjs` |
-| **Database** | MongoDB with Mongoose 9 |
+### 📦 Inventory & Order Management
+- Server-side price calculation.
+- Stock availability validation.
+- Atomic stock deduction per product.
+- Prevention of overselling.
+- Stock restoration if multi-product order processing fails.
+- Automatic stock restoration on order cancellation.
 
 ---
 
-## Project Structure
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, Vite 8 |
+| Routing | React Router v7 |
+| UI | React-Bootstrap, Bootstrap 5 |
+| HTTP Client | Axios |
+| Backend | Node.js, Express.js 5 |
+| Database | MongoDB, Mongoose 9 |
+| Authentication | JWT, bcryptjs |
+| Security | express-rate-limit, CORS |
+| Configuration | dotenv |
+
+---
+
+## 📁 Project Structure
 
 ```text
 Inventory/
+│
 ├── Backend/
 │   ├── config/
-│   │   └── db.js                   # MongoDB connection helper
+│   │   └── db.js
+│   │
 │   ├── controllers/
-│   │   ├── authController.js       # Register & login handlers
-│   │   ├── orderController.js      # Place order, my orders, admin orders & status updates
-│   │   └── productController.js    # Product CRUD handlers
+│   │   ├── authController.js
+│   │   ├── productController.js
+│   │   └── orderController.js
+│   │
 │   ├── middleware/
-│   │   ├── authMiddleware.js       # JWT verification & Admin role guard
-│   │   └── HttpError.js            # Custom HTTP error class
+│   │   ├── authMiddleware.js
+│   │   └── HttpError.js
+│   │
 │   ├── models/
-│   │   ├── Order.js                # Order Mongoose schema
-│   │   ├── Product.js              # Product Mongoose schema
-│   │   └── User.js                 # User Mongoose schema
+│   │   ├── User.js
+│   │   ├── Product.js
+│   │   └── Order.js
+│   │
 │   ├── routes/
-│   │   ├── authRoutes.js           # /api/auth routes
-│   │   ├── orderRoutes.js          # /api/orders routes
-│   │   └── productRoutes.js        # /api/products routes
+│   │   ├── authRoutes.js
+│   │   ├── productRoutes.js
+│   │   └── orderRoutes.js
+│   │
+│   ├── .env
 │   ├── package.json
-│   └── server.js                   # Express app entry point
+│   └── server.js
+│
 └── Frontend/
     ├── src/
     │   ├── context/
-    │   │   └── AuthContext.jsx     # Auth state, login, register, logout
+    │   │   └── AuthContext.jsx
+    │   │
     │   ├── pages/
     │   │   ├── admin/
     │   │   │   └── AdminDashboard.jsx
@@ -88,103 +117,108 @@ Inventory/
     │   │   │   └── Register.jsx
     │   │   └── customer/
     │   │       └── CustomerDashboard.jsx
+    │   │
     │   ├── routes/
-    │   │   ├── MainRoutes.jsx      # Application route definitions
-    │   │   └── ProtectedRoute.jsx  # Role-based route guard
+    │   │   ├── MainRoutes.jsx
+    │   │   └── ProtectedRoute.jsx
+    │   │
     │   ├── services/
-    │   │   └── AxiosInstance.jsx   # Axios client & Bearer token interceptor
+    │   │   └── AxiosInstance.jsx
+    │   │
     │   ├── App.jsx
     │   └── main.jsx
+    │
+    ├── .env
     ├── index.html
-    ├── package.json
-    └── vite.config.js
+    └── package.json
 ```
 
 ---
 
-## Prerequisites
+## ⚙️ Installation & Setup
 
-- **Node.js** (v18+ recommended) and **npm**
-- **MongoDB** (local instance or MongoDB Atlas cluster)
+### Prerequisites
 
----
+- Node.js v18 or higher
+- npm
+- MongoDB Atlas or local MongoDB
+- Git
 
-## Environment Configuration
+### 1. Clone the Repository
 
-### Backend (`Backend/.env`)
+```bash
+git clone https://github.com/chavdaamit/Inventory-Management-System.git
 
-Create a `.env` file inside `Backend/` with the following variables:
+cd Inventory-Management-System
+```
+
+### 2. Backend Setup
+
+```bash
+cd Backend
+
+npm install
+```
+
+Create a `.env` file inside the Backend folder:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
+JWT_SECRET=your_secret_key
 ```
 
-> `MONGO_URI` and `JWT_SECRET` are required on startup (`Backend/server.js` exits if either is missing).
+Start the backend:
 
-### Frontend (`Frontend/.env`, optional)
+```bash
+npm run dev
+```
 
-By default, `Frontend/src/services/AxiosInstance.jsx` reads `import.meta.env.VITE_API_URL` and falls back to the deployed Render API URL. To point the frontend at your local backend server, create `Frontend/.env`:
+Backend URL:
+
+`http://localhost:5000`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd Frontend
+
+npm install
+```
+
+Create a `.env` file inside the Frontend folder:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
----
-
-## Getting Started
-
-### 1. Install Dependencies & Run the Backend
+Start the frontend:
 
 ```bash
-cd Backend
-npm install
 npm run dev
 ```
 
-For production mode:
-
-```bash
-npm start
-```
-
-The backend API server starts on `http://localhost:5000` (or the configured `PORT`), and `GET /` returns:
-
-```json
-{
-  "success": true,
-  "message": "Inventory Management Server Running"
-}
-```
-
-### 2. Install Dependencies & Run the Frontend
-
-Open a second terminal:
-
-```bash
-cd Frontend
-npm install
-npm run dev
-```
-
-For a production build:
-
-```bash
-npm run build
-npm run preview
-```
+Open the local application in your browser using the URL displayed by Vite.
 
 ---
 
-## Creating an Admin Account
+## 👤 Creating an Admin Account
 
-Self-registration (`POST /api/auth/register`) always assigns `"role": "Customer"` for security. To create or promote an Admin user:
+For security, public registration automatically assigns the Customer role.
 
-1. Register a user normally through `/register` (or `POST /api/auth/register`).
-2. Update that user's `role` field in MongoDB (`users` collection) from `"Customer"` to `"Admin"`:
+To create an Admin account:
 
-```js
+1. Register through the application.
+2. Open MongoDB Compass.
+3. Select the database and `users` collection.
+4. Find the registered user.
+5. Change the role field from `Customer` to `Admin`.
+
+Example MongoDB query:
+
+```javascript
 db.users.updateOne(
   { email: "admin@example.com" },
   { $set: { role: "Admin" } }
@@ -193,87 +227,115 @@ db.users.updateOne(
 
 ---
 
-## Frontend Routes
+## 🌐 Frontend Routes
 
-| Path | Access | Description |
-| :--- | :--- | :--- |
-| `/` | Public | Redirects to `/admin`, `/customer`, or `/login` based on auth state and role |
-| `/login` | Public | User login page (redirects authenticated users to their dashboard) |
-| `/register` | Public | Customer registration page |
-| `/admin` | Admin only | Inventory management, stock/product summary, and all-orders status management |
-| `/customer` | Customer only | Product search, shopping cart checkout, and personal order history |
-| `*` | Fallback | Redirects unknown paths to `/` |
-
----
-
-## API Reference
-
-All protected endpoints expect an `Authorization: Bearer <token>` header.
-
-### Health Check
-
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/` | Public | Returns server health status (`200`) |
-
-### Authentication (`/api/auth`)
-
-| Method | Endpoint | Auth | Body | Responses |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Public | `{ name, email, password }` | `201` Created, `400` Validation error, `409` Duplicate email |
-| `POST` | `/api/auth/login` | Public | `{ email, password }` | `200` Returns `{ token, user }`, `400` Missing fields, `401` Invalid credentials |
-
-### Product Management (`/api/products`)
-
-| Method | Endpoint | Auth | Body | Responses |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/products` | Public | — | `200` Returns `{ success, total, products }` sorted newest first |
-| `POST` | `/api/products` | Admin | `{ name, price, stock, category }` | `201` Created, `400` Invalid details, `401`/`403` Unauthorized |
-| `PUT` | `/api/products/:id` | Admin | Any of `{ name, price, stock, category }` | `200` Updated, `400` Invalid ID/data, `404` Not found |
-| `DELETE` | `/api/products/:id` | Admin | — | `200` Deleted, `400` Invalid ID, `404` Not found |
-
-### Order Management (`/api/orders`)
-
-| Method | Endpoint | Auth | Body | Responses |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/orders` | Authenticated | `{ products: [{ productId, quantity }] }` | `201` Order placed, `400` Invalid ID/qty or insufficient stock |
-| `GET` | `/api/orders/my` | Authenticated | — | `200` Customer's orders with populated product names & categories |
-| `GET` | `/api/orders` | Admin | — | `200` All orders with populated customer (`name`, `email`) and products |
-| `PATCH` | `/api/orders/:id/status` | Admin | `{ status }` (`Pending` \| `Processing` \| `Completed` \| `Cancelled`) | `200` Status updated, `400` Invalid ID/status or locked (`Cancelled`/`Completed`), `404` Not found |
+| Route | Access | Description |
+|---|---|---|
+| `/` | Public | Role-based redirection |
+| `/login` | Public | User login |
+| `/register` | Public | Customer registration |
+| `/admin` | Admin | Admin dashboard |
+| `/customer` | Customer | Customer dashboard |
 
 ---
 
-## Database Schemas
+## 🔌 API Documentation
 
-### `users`
-- `_id`: `ObjectId`
-- `name`: `String` (required, trimmed)
-- `email`: `String` (required, unique, lowercase, trimmed)
-- `password`: `String` (required, bcrypt-hashed)
-- `role`: `String` (`"Admin"` | `"Customer"`, default `"Customer"`)
-- `createdAt`, `updatedAt`: `Date` (via Mongoose `timestamps: true`)
+All protected API endpoints require:
 
-### `products`
-- `_id`: `ObjectId`
-- `name`: `String` (required, trimmed)
-- `price`: `Number` (required, `min: 0`)
-- `stock`: `Number` (required, integer, `min: 0`)
-- `category`: `String` (required, trimmed)
-- `createdAt`, `updatedAt`: `Date` (via Mongoose `timestamps: true`)
+```http
+Authorization: Bearer <token>
+```
 
-### `orders`
-- `_id`: `ObjectId`
-- `userId`: `ObjectId` (ref `User`, required)
-- `products`: Array of `{ productId (ObjectId ref Product), quantity (Number, min 1), price (Number, min 0) }`
-- `totalAmount`: `Number` (required, `min: 0`, calculated server-side)
-- `status`: `String` (`"Pending"` | `"Processing"` | `"Completed"` | `"Cancelled"`, default `"Pending"`)
-- `createdAt`, `updatedAt`: `Date` (via Mongoose `timestamps: true`)
+### Authentication APIs
+
+Base URL: `/api/auth`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register customer |
+| POST | `/login` | User login |
+
+### Product APIs
+
+Base URL: `/api/products`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/` | Public | Get all products |
+| POST | `/` | Admin | Add product |
+| PUT | `/:id` | Admin | Update product |
+| DELETE | `/:id` | Admin | Delete product |
+
+### Order APIs
+
+Base URL: `/api/orders`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/` | Authenticated | Place order |
+| GET | `/my` | Authenticated | Get personal orders |
+| GET | `/` | Admin | Get all orders |
+| PATCH | `/:id/status` | Admin | Update order status |
 
 ---
 
-## Business Logic & Security
+## 🗄️ Database Models
 
-- **Server-Side Pricing & Totals:** `POST /api/orders` ignores any frontend-supplied price or `totalAmount` and calculates totals strictly from database `Product.price` values.
-- **Atomic Stock Deduction & Oversell Prevention:** Stock is decremented atomically per product using `Product.findOneAndUpdate({ _id: productId, stock: { $gte: quantity } }, { $inc: { stock: -quantity } })`, with rollback restoration if any item in a multi-product order fails.
-- **Stock Restoration on Cancellation:** Transitioning an order to `"Cancelled"` via `PATCH /api/orders/:id/status` automatically restores item stock; `"Cancelled"` and `"Completed"` orders cannot be modified further.
-- **Rate Limiting & Error Handling:** Global API rate limiting (`100` requests per `15` minutes per IP via `express-rate-limit`), `404` catch-all route handler, and centralized JSON error middleware.
+### User Model
+- name
+- email
+- password
+- role
+- timestamps
+
+### Product Model
+- name
+- category
+- price
+- stock
+- timestamps
+
+### Order Model
+- userId
+- products
+- productId
+- quantity
+- price
+- totalAmount
+- status
+- timestamps
+
+---
+
+## 🔒 Security & Business Logic
+
+- **JWT Authentication:** Secure API access using JSON Web Tokens.
+- **Password Security:** Passwords are hashed using bcryptjs.
+- **Role-Based Authorization:** Separate Admin and Customer permissions.
+- **Server-Side Pricing:** Order totals are calculated using database product prices.
+- **Stock Validation:** Checks available inventory before processing orders.
+- **Atomic Stock Updates:** Uses MongoDB conditional updates with `$gte` and `$inc` to prevent overselling.
+- **Rollback Handling:** Restores previously deducted stock if an item in a multi-product order cannot be processed.
+- **Order Cancellation:** Automatically restores inventory when an order is cancelled.
+- **Rate Limiting:** Limits API requests to 100 requests per 15 minutes per IP.
+- **Error Handling:** Centralized error handling and appropriate HTTP status codes.
+
+---
+
+## 👨‍💻 Developer
+
+**Amit Chavda**
+
+Full Stack Developer | MERN Stack Developer
+
+- GitHub: https://github.com/chavdaamit
+- LinkedIn: https://www.linkedin.com/in/amit1201/
+
+---
+
+## 🎯 Project Objective
+
+The objective of this project is to develop a practical inventory and order management solution while implementing real-world MERN stack concepts such as authentication, authorization, CRUD operations, inventory validation, shopping cart functionality, and order management.
+
+**Built with React.js, Node.js, Express.js, and MongoDB.**
